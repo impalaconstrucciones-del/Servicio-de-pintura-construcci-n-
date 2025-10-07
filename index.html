@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impala Construcciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {font-family: 'Montserrat', sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333;}
+    header {background-color: #1e2a35; color: white; text-align: center; padding: 50px 20px;}
+    header img {max-width: 150px; margin-bottom: 20px;}
+    header h1 {font-size: 2rem; margin: 0;}
+    section {max-width: 1000px; margin: 60px auto; padding: 0 20px;}
+    h2 {text-align: center; color: #1e2a35;}
+    .servicios {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;}
+    .servicio {background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);}
+    form {background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin: 40px auto;}
+    form input, form textarea {width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-family: 'Montserrat', sans-serif;}
+    form button {background-color: #1e2a35; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;}
+    .whatsapp-btn {display: inline-block; background-color: #25d366; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: background 0.3s ease;}
+    .whatsapp-btn:hover {background-color: #1ebe5d;}
+    footer {background-color: #1e2a35; color: white; text-align: center; padding: 40px 20px;}
+    footer a {color: #f9c74f; text-decoration: none; font-weight: 600;}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Impala Construcciones">
+    <h1>IMPALA CONSTRUCCIONES</h1>
+    <p>Profesionalismo, eficiencia y calidad en cada proyecto</p>
+  </header>
+
+  <section>
+    <h2>Sobre Nosotros</h2>
+    <p style="text-align: center; margin-top: 20px; line-height: 1.8;">
+      Ofrecemos un servicio profesional y eficiente en las áreas de pintura látex, esmalte, yeso,
+      albañilería, electricidad, cielo raso, enchape porcelanato y cerámico, estructuras metálicas y de aluminio,
+      gasfitería, muebles, puertas, ventanas, mamparas y más. Ejecutamos proyectos completos, desde el diseño hasta su puesta en marcha.
+    </p>
+    <p style="text-align: center; margin-top: 10px; font-style: italic;">
+      “Nos adaptamos a su necesidad y presupuesto, con costos razonables y trabajos garantizados.”
+    </p>
+  </section>
+
+  <section>
+    <h2>Servicios</h2>
+    <div class="servicios">
+      <div class="servicio"><strong>Pintura Profesional</strong><br>Pintura interior y exterior, esmalte y látex.</div>
+      <div class="servicio"><strong>Remodelaciones</strong><br>Ampliaciones y terminaciones de alta calidad.</div>
+      <div class="servicio"><strong>Electricidad & Gasfitería</strong><br>Instalaciones seguras y eficientes.</div>
+      <div class="servicio"><strong>Albañilería & Yeso</strong><br>Revestimientos, muros y cielo raso.</div>
+      <div class="servicio"><strong>Enchapes y Estructuras</strong><br>Porcelanato, cerámico, metal y aluminio.</div>
+      <div class="servicio"><strong>Muebles y Ventanas</strong><br>Fabricación e instalación personalizada.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Solicite su Cotización</h2>
+    <form onsubmit="sendWhatsApp(event)">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="text" id="servicio" placeholder="Servicio requerido" required>
+      <textarea id="mensaje" rows="4" placeholder="Detalles adicionales" required></textarea>
+      <button type="submit">Enviar por WhatsApp</button>
+    </form>
+    <div style="text-align:center; margin-top: 20px;">
+      <a class="whatsapp-btn" href="https://wa.me/56983556171" target="_blank">💬 Contactar por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Contacto:</strong> +56 9 8355 6171</p>
+    <p><strong>Dirección:</strong> Los Conquistadores 1700, Providencia</p>
+    <p><a href="https://www.instagram.com/impala.construcciones" target="_blank">Instagram: @impala.construcciones</a></p>
+    <p>© 2025 Impala Construcciones</p>
+  </footer>
+
+  <script>
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value;
+      const texto = encodeURIComponent(`Hola, soy ${nombre}. Quisiera solicitar una cotización para: ${servicio}. Detalles: ${mensaje}`);
+      window.open(`https://wa.me/56983556171?text=${texto}`, '_blank');
+    }
+  </script>
+</body>
+</html>
